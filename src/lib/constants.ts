@@ -6,7 +6,9 @@ export const STORAGE_KEYS = {
   theme: 'mklive:theme',
 } as const;
 
-export const DEFAULT_DOCUMENT_TITLE = 'Documento de trabajo';
+export const DEFAULT_DOCUMENT_TITLE = '';
+export const FALLBACK_EXPORT_TITLE = 'Documento Markdown';
+export const LEGACY_PLACEHOLDER_TITLES = ['Documento de trabajo', 'Nuevo documento'] as const;
 
 export const DEFAULT_MARKDOWN = `# Documento de muestra
 

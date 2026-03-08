@@ -15,11 +15,19 @@ import { ToastViewport } from './components/ToastViewport';
 import {
   DEFAULT_DOCUMENT_TITLE,
   DEFAULT_MARKDOWN,
+  FALLBACK_EXPORT_TITLE,
+  LEGACY_PLACEHOLDER_TITLES,
   STORAGE_KEYS,
 } from './lib/constants';
 import { buildFilename, downloadTextFile } from './lib/download';
 import { getDocumentTitleFromFile, isMarkdownFile } from './lib/files';
-import { countCharacters, countWords, estimateReadingMinutes } from './lib/format';
+import {
+  countCharacters,
+  countWords,
+  extractDocumentTitle,
+  estimateReadingMinutes,
+  resolveDocumentTitle,
+} from './lib/format';
 import { usePersistentState } from './hooks/usePersistentState';
 import { useTheme } from './hooks/useTheme';
 import { useToasts } from './hooks/useToasts';
@@ -41,25 +49,37 @@ function App() {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const dragDepthRef = useRef(0);
   const deferredMarkdown = useDeferredValue(markdown);
+  const normalizedDocumentTitle = LEGACY_PLACEHOLDER_TITLES.includes(
+    documentTitle.trim() as (typeof LEGACY_PLACEHOLDER_TITLES)[number],
+  )
+    ? ''
+    : documentTitle;
 
   useEffect(() => {
     setLastSavedAt(new Date());
   }, [documentTitle, markdown]);
 
   useEffect(() => {
-    const title = documentTitle.trim() || DEFAULT_DOCUMENT_TITLE;
-    document.title = `${title} · mkLive`;
-  }, [documentTitle]);
+    if (documentTitle !== normalizedDocumentTitle) {
+      setDocumentTitle(normalizedDocumentTitle);
+    }
+  }, [documentTitle, normalizedDocumentTitle, setDocumentTitle]);
 
   const wordCount = countWords(markdown);
   const characterCount = countCharacters(markdown);
   const readingMinutes = estimateReadingMinutes(wordCount);
+  const resolvedTitle = resolveDocumentTitle(markdown, normalizedDocumentTitle, FALLBACK_EXPORT_TITLE);
   const deferredWordCount = countWords(deferredMarkdown);
   const deferredCharacterCount = countCharacters(deferredMarkdown);
   const deferredReadingMinutes = estimateReadingMinutes(deferredWordCount);
+  const deferredDisplayTitle = extractDocumentTitle(deferredMarkdown) || normalizedDocumentTitle.trim();
+
+  useEffect(() => {
+    document.title = `${resolvedTitle} · mkLive`;
+  }, [resolvedTitle]);
 
   const loadSampleDocument = () => {
-    setDocumentTitle(DEFAULT_DOCUMENT_TITLE);
+    setDocumentTitle('');
     setMarkdown(DEFAULT_MARKDOWN);
     showToast({
       title: 'Contenido de muestra cargado',
@@ -77,7 +97,7 @@ function App() {
       return;
     }
 
-    setDocumentTitle(DEFAULT_DOCUMENT_TITLE);
+    setDocumentTitle('');
     setMarkdown('');
     showToast({
       title: 'Documento limpio',
@@ -95,7 +115,7 @@ function App() {
       return;
     }
 
-    setDocumentTitle('Nuevo documento');
+    setDocumentTitle('');
     setMarkdown('');
     setActiveMobileView('editor');
     showToast({
@@ -118,7 +138,7 @@ function App() {
     try {
       const importedMarkdown = await file.text();
       const baseName = getDocumentTitleFromFile(file);
-      setDocumentTitle(baseName || DEFAULT_DOCUMENT_TITLE);
+      setDocumentTitle(baseName || '');
       setMarkdown(importedMarkdown);
       setActiveMobileView('editor');
       showToast({
@@ -199,8 +219,7 @@ function App() {
   };
 
   const handleDownloadMarkdown = () => {
-    const safeTitle = documentTitle.trim() || DEFAULT_DOCUMENT_TITLE;
-    downloadTextFile(markdown, buildFilename(safeTitle, 'md'), 'text/markdown;charset=utf-8');
+    downloadTextFile(markdown, buildFilename(resolvedTitle, 'md'), 'text/markdown;charset=utf-8');
     showToast({
       title: 'Markdown descargado',
       description: 'El archivo .md se ha generado con el contenido actual.',
@@ -221,14 +240,13 @@ function App() {
     void (async () => {
       try {
         setIsExportingPdf(true);
-        const safeTitle = documentTitle.trim() || DEFAULT_DOCUMENT_TITLE;
         const [{ renderToStaticMarkup }, { exportPreviewAsPdf }] = await Promise.all([
           import('react-dom/server.browser'),
           import('./lib/exportPdf'),
         ]);
         const html = renderToStaticMarkup(
           <DocumentSheet
-            title={safeTitle}
+            title={resolvedTitle}
             markdown={markdown}
             wordCount={wordCount}
             characterCount={characterCount}
@@ -237,7 +255,7 @@ function App() {
         );
 
         await exportPreviewAsPdf({
-          title: safeTitle,
+          title: resolvedTitle,
           html,
         });
 
@@ -276,7 +294,7 @@ function App() {
       const { exportMarkdownAsDocx } = await import('./lib/exportDocx');
       await exportMarkdownAsDocx({
         markdown,
-        title: documentTitle.trim() || DEFAULT_DOCUMENT_TITLE,
+        title: resolvedTitle,
       });
 
       showToast({
@@ -306,8 +324,6 @@ function App() {
       />
 
       <AppHeader
-        title={documentTitle}
-        onTitleChange={setDocumentTitle}
         theme={theme}
         onThemeToggle={toggleTheme}
         activeView={activeMobileView}
@@ -343,7 +359,7 @@ function App() {
 
           <div className={`${activeMobileView === 'preview' ? 'block' : 'hidden'} lg:block`}>
             <PreviewPane
-              title={documentTitle}
+              title={deferredDisplayTitle}
               markdown={deferredMarkdown}
               wordCount={deferredWordCount}
               characterCount={deferredCharacterCount}

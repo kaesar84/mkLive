@@ -1,4 +1,3 @@
-import { DEFAULT_DOCUMENT_TITLE } from '../lib/constants';
 import { MarkdownDocument } from './MarkdownDocument';
 
 interface DocumentSheetProps {
@@ -16,13 +15,13 @@ export function DocumentSheet({
   characterCount,
   readingMinutes,
 }: DocumentSheetProps) {
-  const resolvedTitle = title.trim() || DEFAULT_DOCUMENT_TITLE;
+  const resolvedTitle = title.trim();
 
   return (
     <section className="document-sheet">
       <header className="document-sheet__header">
         <div className="document-sheet__eyebrow">Documento Markdown</div>
-        <h3 className="document-sheet__title">{resolvedTitle}</h3>
+        {resolvedTitle ? <h3 className="document-sheet__title">{resolvedTitle}</h3> : null}
         <div className="document-sheet__meta" aria-label="Resumen del documento">
           <span className="document-sheet__meta-item">{wordCount} palabras</span>
           <span className="document-sheet__meta-item">{characterCount} caracteres</span>

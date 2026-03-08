@@ -8,7 +8,6 @@ import {
   Upload,
 } from 'lucide-react';
 
-import { APP_NAME } from '../lib/constants';
 import { formatClock } from '../lib/format';
 import type { ThemeMode } from '../types';
 import { ActionButton } from './ActionButton';
@@ -16,8 +15,6 @@ import { MobileViewToggle } from './MobileViewToggle';
 import { ThemeToggle } from './ThemeToggle';
 
 interface AppHeaderProps {
-  title: string;
-  onTitleChange: (value: string) => void;
   theme: ThemeMode;
   onThemeToggle: () => void;
   activeView: 'editor' | 'preview';
@@ -37,8 +34,6 @@ interface AppHeaderProps {
 }
 
 export function AppHeader({
-  title,
-  onTitleChange,
   theme,
   onThemeToggle,
   activeView,
@@ -62,30 +57,19 @@ export function AppHeader({
         <div className="flex flex-col gap-4">
           <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
             <div className="min-w-0">
-              <div className="inline-flex items-center gap-3 rounded-full border border-border/70 bg-surface/80 px-3 py-2 shadow-panel">
-                <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-accent text-white shadow-glow">
+              <div className="inline-flex items-center gap-3 rounded-full border border-border/70 bg-surface/80 px-3 py-2 pr-4 shadow-panel">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-accent text-white shadow-glow">
                   <FileText size={18} />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold uppercase tracking-[0.28em] text-muted">Markdown Studio</p>
-                  <h1 className="text-lg font-semibold text-ink">{APP_NAME}</h1>
+                  <h1 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.28em] text-ink">
+                    <span className="text-ink/95">Markdown</span>
+                    <span className="rounded-full border border-accent/20 bg-accent/10 px-2.5 py-1 text-[10px] font-bold tracking-[0.22em] text-accent">
+                      Studio
+                    </span>
+                  </h1>
                 </div>
               </div>
-              <div className="mt-4">
-                <label className="sr-only" htmlFor="document-title">
-                  Título del documento
-                </label>
-                <input
-                  id="document-title"
-                  value={title}
-                  onChange={(event) => onTitleChange(event.target.value)}
-                  className="w-full rounded-[1.4rem] border border-border/70 bg-surface/75 px-4 py-3 text-xl font-semibold tracking-tight text-ink shadow-panel outline-none transition focus:border-accent/30 focus:ring-4 focus:ring-accent/10 sm:text-2xl xl:w-[28rem]"
-                  placeholder="Título del documento"
-                />
-              </div>
-              <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
-                Editor y estudio de exportación Markdown 100% estático, preparado para uso real y despliegue simple en GitHub Pages.
-              </p>
             </div>
 
             <div className="flex flex-col gap-3 xl:max-w-[52rem] xl:items-end">
