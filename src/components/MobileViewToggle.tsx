@@ -9,14 +9,14 @@ interface MobileViewToggleProps {
 
 export function MobileViewToggle({ activeView, onChange }: MobileViewToggleProps) {
   return (
-    <div className="flex rounded-2xl border border-border/80 bg-surface/70 p-1 lg:hidden">
+    <div className="flex rounded-full border border-white/45 bg-white/58 p-1 shadow-panel backdrop-blur-xl lg:hidden dark:border-border dark:bg-surface">
       <button
         type="button"
         onClick={() => onChange('editor')}
-        className={`flex flex-1 items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold transition ${
+        className={`flex flex-1 items-center justify-center gap-2 rounded-full px-3.5 py-2 text-sm font-semibold transition duration-200 ${
           activeView === 'editor'
-            ? 'bg-surface-strong text-ink shadow-panel'
-            : 'text-muted hover:text-ink'
+            ? 'bg-ink text-white shadow-[0_14px_28px_-20px_rgba(15,23,42,0.45)] dark:border dark:border-border-strong dark:bg-canvas dark:text-ink dark:shadow-[inset_0_1px_0_rgba(230,237,243,0.03),0_12px_24px_-20px_rgba(1,4,9,0.72)]'
+            : 'text-muted hover:bg-accent-soft hover:text-accent dark:hover:bg-surface-strong dark:hover:text-accent'
         }`}
         aria-pressed={activeView === 'editor'}
       >
@@ -26,10 +26,10 @@ export function MobileViewToggle({ activeView, onChange }: MobileViewToggleProps
       <button
         type="button"
         onClick={() => onChange('preview')}
-        className={`flex flex-1 items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold transition ${
+        className={`flex flex-1 items-center justify-center gap-2 rounded-full px-3.5 py-2 text-sm font-semibold transition duration-200 ${
           activeView === 'preview'
-            ? 'bg-surface-strong text-ink shadow-panel'
-            : 'text-muted hover:text-ink'
+            ? 'bg-ink text-white shadow-[0_14px_28px_-20px_rgba(15,23,42,0.45)] dark:border dark:border-border-strong dark:bg-canvas dark:text-ink dark:shadow-[inset_0_1px_0_rgba(230,237,243,0.03),0_12px_24px_-20px_rgba(1,4,9,0.72)]'
+            : 'text-muted hover:bg-accent-soft hover:text-accent dark:hover:bg-surface-strong dark:hover:text-accent'
         }`}
         aria-pressed={activeView === 'preview'}
       >

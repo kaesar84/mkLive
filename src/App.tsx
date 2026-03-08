@@ -314,7 +314,7 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-canvas text-ink">
+    <div className="app-shell min-h-screen bg-canvas text-ink">
       <input
         ref={fileInputRef}
         type="file"
@@ -343,7 +343,7 @@ function App() {
       />
 
       <main className="mx-auto max-w-[1680px] px-4 py-6 sm:px-6 lg:px-8">
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] xl:gap-8">
           <div className={`${activeMobileView === 'editor' ? 'block' : 'hidden'} lg:block`}>
             <EditorPane
               markdown={markdown}

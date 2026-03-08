@@ -15,6 +15,8 @@ const config: Config = {
         muted: 'rgb(var(--color-muted) / <alpha-value>)',
         accent: 'rgb(var(--color-accent) / <alpha-value>)',
         'accent-soft': 'rgb(var(--color-accent-soft) / <alpha-value>)',
+        highlight: 'rgb(var(--color-highlight) / <alpha-value>)',
+        'highlight-soft': 'rgb(var(--color-highlight-soft) / <alpha-value>)',
         border: 'rgb(var(--color-border) / <alpha-value>)',
         'border-strong': 'rgb(var(--color-border-strong) / <alpha-value>)',
         success: 'rgb(var(--color-success) / <alpha-value>)',
@@ -24,9 +26,9 @@ const config: Config = {
       },
       boxShadow: {
         panel:
-          '0 18px 60px -28px rgba(15, 23, 42, 0.22), 0 10px 24px -20px rgba(15, 23, 42, 0.18)',
-        glow: '0 0 0 1px rgba(99, 102, 241, 0.06), 0 22px 48px -26px rgba(59, 130, 246, 0.38)',
-        paper: '0 24px 60px -36px rgba(15, 23, 42, 0.28)',
+          '0 18px 48px -34px rgba(15, 23, 42, 0.28), 0 8px 18px -14px rgba(15, 23, 42, 0.14)',
+        glow: '0 8px 26px -16px rgba(84, 119, 216, 0.4)',
+        paper: '0 30px 72px -46px rgba(15, 23, 42, 0.34)',
       },
       fontFamily: {
         sans: ['Manrope', 'Avenir Next', 'Segoe UI', 'sans-serif'],
@@ -35,12 +37,12 @@ const config: Config = {
       },
       keyframes: {
         'fade-up': {
-          '0%': { opacity: '0', transform: 'translateY(6px)' },
+          '0%': { opacity: '0', transform: 'translateY(8px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
       },
       animation: {
-        'fade-up': 'fade-up 220ms ease-out',
+        'fade-up': 'fade-up 280ms cubic-bezier(0.22, 1, 0.36, 1)',
       },
       typography: () => ({
         DEFAULT: {

@@ -46,7 +46,7 @@ export function ToastViewport({ toasts, onDismiss }: ToastViewportProps) {
               <button
                 type="button"
                 onClick={() => onDismiss(toast.id)}
-                className="rounded-full p-1 text-muted transition hover:bg-black/5 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
+                className="rounded-full p-1 text-muted transition hover:bg-black/5 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 dark:hover:bg-surface dark:hover:text-ink"
                 aria-label="Cerrar aviso"
               >
                 <X size={16} />
