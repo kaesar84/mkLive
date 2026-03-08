@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="mkLive es una SPA estática para escribir, previsualizar y exportar documentos Markdown a .md, PDF y .docx."
+    />
+    <meta name="theme-color" content="#f4f7fb" />
+    <link rel="icon" href="./favicon.svg" />
+    <title>mkLive</title>
+    <script>
+      (() => {
+        const storageKey = 'mklive:theme';
+        let stored = null;
+
+        try {
+          stored = window.localStorage.getItem(storageKey);
+        } catch {
+          stored = null;
+        }
+
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = stored === 'light' || stored === 'dark' ? stored : prefersDark ? 'dark' : 'light';
+        document.documentElement.classList.toggle('dark', theme === 'dark');
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+  </html>
